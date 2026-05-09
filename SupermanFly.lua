@@ -145,7 +145,7 @@ RunService.RenderStepped:Connect(function()
         local flyDir  = Vector3.new(smoothVel.X, 0, smoothVel.Z).Unit
         local baseCF  = CFrame.new(rootPart.Position, rootPart.Position + flyDir)
         local tiltRad = math.rad(TILT_DEGREES) * tiltT
-        targetCF = baseCF * CFrame.Angles(tiltRad, 0, 0)
+        targetCF = baseCF * CFrame.Angles(-tiltRad, 0, 0)
     else
         -- Hovering: stay upright, face camera direction
         local camYaw  = math.atan2(-camera.CFrame.LookVector.X, -camera.CFrame.LookVector.Z)
